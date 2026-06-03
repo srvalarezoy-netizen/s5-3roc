@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mélis | Alta Pastelería Exuberante</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --rosa-pastel: #FFDEE9;
+            --lavanda-pastel: #B5FFFC;
+            --rosa-vivo: #FF758F;
+            --crema-luz: #FFFDF9;
+            --texto-premium: #2C1E21;
+            --blanco-alfa: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #FFDEE9, #B5FFFC, #E0C3FC, #FFFDF9);
+            background-size: 400% 400%;
+            animation: gradienteFondo 20s ease infinite;
+            color: var(--texto-premium);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- ANIMACIÓN DE FONDO DEGRADADO --- */
+        @keyframes gradienteFondo {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--blanco-alfa);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(255, 117, 143, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #FF758F, #FF8A00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* --- ICONO DE CARRITO PALPITANTE --- */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: linear-gradient(135deg, #FF758F 0%, #FF8A00 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 117, 143, 0.6);
+        }
+
+        #cart-count {
+            background-color: white;
+            color: var(--rosa-vivo);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+
+        /* --- HERO EXUBERANTE --- */
+        .hero {
+            padding: 7rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-style: italic;
+            color: var(--texto-premium);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: desvanecerArriba 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #554144;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            animation: desvanecerArriba 1.2s ease-out;
+        }
+
+        /* --- ESTRUCTURA DE LA PÁGINA --- */
+        .main-content {
+            max-width: 1300px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- TARJETAS DE PRODUCTOS --- */
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--blanco-alfa);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 117, 143, 0.25);
+            border: 1px solid rgba(255, 117, 143, 0.3);
+        }
+
+        /* Efecto Zoom en Imagen */
+        .card-img-wrap {
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.12) rotate(1deg);
+        }
+
+        .card-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-info p {
+            font-size: 0.95rem;
+            color: #6E5A5D;
+            margin-bottom: 1.5rem;
+            min-height: 45px;
+        }
+
+        .precio {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--rosa-vivo);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-agregar {
+            background: var(--texto-premium);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-agregar:hover {
+            background: var(--rosa-vivo);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 117, 143, 0.4);
+        }
+
+        /* --- CARRITO DE CRISTAL --- */
+        .carrito-contenedor {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 2.5rem 2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .carrito-contenedor h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--texto-premium);
+            border-bottom: 2px solid rgba(255, 117, 143, 0.2);
+        }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px rgba(0,0,0,0.05) solid;
+            animation: agregarItemAnim 0.3s ease-out;
+        }
+
+        @keyframes agregarItemAnim {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .btn-eliminar {
+            background: #FFE5EC;
+            border: none;
+            color: var(--rosa-vivo);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-eliminar:hover {
+            background: var(--rosa-vivo);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .total-seccion {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed rgba(255, 117, 143, 0.3);
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-pagar {
+            background: linear-gradient(45deg, #FF758F, #FF8A00);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            width: 100%;
+            border-radius: 50px;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 117, 143, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-pagar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 117, 143, 0.6);
+        }
+
+        /* --- ANIMACIONES GENERALES --- */
+        @keyframes desvanecerArriba {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Mélis</div>
+        <div class="cart-icon" onclick="hacerScrollAlCarrito()">
+            🧁 Carrito <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Exuberancia pastel <br>para tus sentidos</h1>
+        <p>Creamos obras de arte comestibles. Un viaje de texturas suaves, diseños extravagantes y sabores inolvidables.</p>
+    </section>
+
+    <main class="main-content">
+        
+        <section>
+            <div class="grid-productos" id="contenedor-productos">
+                </div>
+        </section>
+
+        <aside class="carrito-contenedor" id="carrito-seccion">
+            <h2>Tu Pedido Celestial</h2>
+            <div id="elementos-carrito">
+                <p style="color: #8c7377; text-align: center; font-style: italic; padding: 2rem 0;">El carrito está vacío, empieza la tentación...</p>
+            </div>
+            <div class="total-seccion">
+                <span>Total:</span>
+                <span id="total-precio">$0.00</span>
+            </div>
+            <button class="btn-pagar" onclick="procesarCompra()">Magia en Camino ✨</button>
+        </aside>
+
+    </main>
+
+    <script>
+        const postres = [
+            {
+                id: 1,
+                nombre: "Macarons de Versalles",
+                descripcion: "Torre de 6 macarons premium rellenos de ganache aterciopelado de lavanda y rosas.",
+                precio: 14.99,
+                imagen: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 2,
+                nombre: "Éclair de Nube Pastel",
+                descripcion: "Masa choux rellena de crema pastelera de vainilla de Madagascar con glaseado espejo.",
+                precio: 5.50,
+                imagen: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 3,
+                nombre: "Pavlova Aurora Boreal",
+                descripcion: "Merengue crujiente por fuera y cremoso por dentro, coronado con frutos silvestres y oro comestible.",
+                precio: 22.00,
+                imagen: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 4,
+                nombre: "Dona de la Realeza",
+                descripcion: "Donas artesanales con baño de chocolate rosa belga y destellos brillantes.",
+                precio: 3.99,
+                imagen: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 5,
+                nombre: "Cupcake Bouquet",
+                descripcion: "Delicado bizcocho infusionado con agua de azahar y flores de buttercream esculpidas a mano.",
+                precio: 6.25,
+                imagen: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=600&auto=format&fit=crop&q=80"
+            },
+            {
+                id: 6,
+                nombre: "Tarta Terciopelo Cósmico",
+                descripcion: "Capas húmedas de bizcocho con mousse de chocolate blanco y matices azul pastel.",
+                precio: 26.00,
+                imagen: "https://images.unsplash.com/photo-1535141192574-5d4897c13636?w=600&auto=format&fit=crop&q=80"
+            }
+        ];
+
+        let carrito = [];
+        const contenedorProductos = document.getElementById('contenedor-productos');
+        
+        function cargarProductos() {
+            postres.forEach(postre => {
+                const tarjeta = document.createElement('div');
+                tarjeta.classList.add('card');
+                tarjeta.innerHTML = `
+                    <div class="card-img-wrap">
+                        <div class="card-img" style="background-image: url('${postre.imagen}')"></div>
+                    </div>
+                    <div class="card-info">
+                        <h3>${postre.nombre}</h3>
+                        <p>${postre.descripcion}</p>
+                        <div class="precio">$${postre.precio.toFixed(2)}</div>
+                        <button class="btn-agregar" onclick="agregarAlCarrito(${postre.id})">Añadir a mis Antojos</button>
+                    </div>
+                `;
+                contenedorProductos.appendChild(tarjeta);
+            });
+        }
+
+        function agregarAlCarrito(id) {
+            const productoEncontrado = postres.find(p => p.id === id);
+            const existeEnCarrito = carrito.find(item => item.id === id);
+            
+            if (existeEnCarrito) {
+                existeEnCarrito.cantidad++;
+            } else {
+                carrito.push({ ...productoEncontrado, cantidad: 1 });
+            }
+            
+            actualizarInterfazCarrito();
+        }
+
+        function eliminarDelCarrito(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            actualizarInterfazCarrito();
+        }
+
+        function actualizarInterfazCarrito() {
+            const contenedorCarrito = document.getElementById('elementos-carrito');
+            const totalPrecioHTML = document.getElementById('total-precio');
+            const cartCountHTML = document.getElementById('cart-count');
+            
+            contenedorCarrito.innerHTML = "";
+            
+            if (carrito.length === 0) {
+                contenedorCarrito.innerHTML = `<p style="color: #8c7377; text-align: center; font-style: italic; padding: 2rem 0;">El carrito está vacío, empieza la tentación...</p>`;
+                totalPrecioHTML.innerText = "$0.00";
+                cartCountHTML.innerText = "0";
+                return;
+            }
+            
+            let totalGeneral = 0;
+            let totalItems = 0;
+            
+            carrito.forEach(item => {
+                totalGeneral += item.precio * item.cantidad;
+                totalItems += item.cantidad;
+                
+                const fila = document.createElement('div');
+                fila.classList.add('item-carrito');
+                fila.innerHTML = `
+                    <div>
+                        <strong>${item.nombre}</strong> <br>
+                        <small style="color: #FF758F; font-weight:700;">x${item.cantidad}</small> - <small>$${(item.precio * item.cantidad).toFixed(2)}</small>
+                    </div>
+                    <button class="btn-eliminar" onclick="eliminarDelCarrito(${item.id})">✕</button>
+                `;
+                contenedorCarrito.appendChild(fila);
+            });
+            
+            totalPrecioHTML.innerText = `$${totalGeneral.toFixed(2)}`;
+            cartCountHTML.innerText = totalItems;
+        }
+
+        function hacerScrollAlCarrito() {
+            document.getElementById('carrito-seccion').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FUNCIÓN EXUBERANTE: LANZA CONFETI AL COMPRAR
+        function procesarCompra() {
+            if (carrito.length === 0) {
+                alert("¡Tu carrito está vacío! Añade un postre exuberante antes de continuar.");
+                return;
+            }
+            
+            // Lanzamiento de confeti pastel de la librería canvas-confetti
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#FFDEE9', '#B5FFFC', '#FF758F', '#FFE5EC']
+            });
+
+            setTimeout(() => {
+                alert("✨ ¡Tu pedido en Mélis ha sido confirmado! Se está preparando con un toque extra de magia y dulzura. 🧁🌸");
+                carrito = [];
+                actualizarInterfazCarrito();
+            }, 500);
+        }
+
+        cargarProductos();
+    </script>
+</body>
+</html>
